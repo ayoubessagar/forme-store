@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090909" />
+    <meta
+      name="description"
+      content="Explore the FORME accessories preview: watches and bracelets for everyday wear."
+    />
+    <title>FORME — Accessories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="accessories.css" />
+  </head>
+  <body>
+    <div class="announcement">FORME STUDIO <span>—</span> ACCESSORIES</div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="index.html#home" aria-label="FORME home">FORME<span>.</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html#shop">Shop</a>
+          <a href="index.html#shop">Women</a>
+          <a href="index.html#shop">Men</a>
+          <a href="accessories.html" aria-current="page">Accessories</a>
+        </nav>
+        <button class="cart-trigger" type="button" aria-label="Open shopping bag">
+          Bag <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="accessory-hero">
+        <div class="container">
+          <p class="eyebrow">FORME &nbsp; / &nbsp; ACCESSORIES</p>
+          <h1>The finishing touch.<br /><em>Worn your way.</em></h1>
+          <p class="hero-description">Watches and bracelets to complete your everyday look.</p>
+          <a class="button" href="#accessories">Explore accessories <span aria-hidden="true">↘</span></a>
+        </div>
+      </section>
+
+      <section class="shop-section" id="accessories">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">01 / THE ACCESSORIES EDIT</p>
+              <h2>Watches &amp; bracelets.</h2>
+            </div>
+            <label class="search-box">
+              <span class="visually-hidden">Search accessories</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="product-search" type="search" placeholder="Search accessories" />
+            </label>
+          </div>
+          <div class="shop-toolbar">
+            <div class="filters" role="group" aria-label="Filter accessories">
+              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All accessories <span>04</span></button>
+              <button class="filter-button" type="button" data-filter="watches" aria-pressed="false">Watches</button>
+              <button class="filter-button" type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+            </div>
+            <p class="results-count" aria-live="polite">4 pieces</p>
+          </div>
+
+          <p class="catalog-notice">VISUAL PREVIEW / These Pexels stock photos are illustrative, not supplier-confirmed product images. Prices shown are draft USD estimates.</p>
+          <div class="product-grid">
+            <article class="product-card" data-category="watches" data-name="The everyday watch">
+              <div class="product-photo accessory-photo">
+                <img src="assets/accessories/watch-everyday.jpg" alt="Minimal white wristwatch on a light gray studio background" loading="lazy" decoding="async" />
+                <span class="product-label">WATCH / 01</span>
+                <button class="add-button" type="button" data-id="accessory-watch-everyday" data-name="The everyday watch" data-price="85" aria-label="Add The everyday watch to bag">+</button>
+              </div>
+              <div class="product-info"><div><h3>The everyday watch</h3><p>Product details pending</p></div><strong>$85</strong></div>
+            </article>
+            <article class="product-card" data-category="watches" data-name="The classic watch">
+              <div class="product-photo accessory-photo">
+                <img src="assets/accessories/watch-classic.jpg" alt="Classic metal wristwatch photographed against a clean white background" loading="lazy" decoding="async" />
+                <span class="product-label">WATCH / 02</span>
+                <button class="add-button" type="button" data-id="accessory-watch-classic" data-name="The classic watch" data-price="110" aria-label="Add The classic watch to bag">+</button>
+              </div>
+              <div class="product-info"><div><h3>The classic watch</h3><p>Product details pending</p></div><strong>$110</strong></div>
+            </article>
+            <article class="product-card" data-category="bracelets" data-name="The link bracelet">
+              <div class="product-photo accessory-photo">
+                <img src="assets/accessories/bracelet-link.jpg" alt="Gold mesh bracelet displayed on a white studio background" loading="lazy" decoding="async" />
+                <span class="product-label">BRACELET / 01</span>
+                <button class="add-button" type="button" data-id="accessory-bracelet-link" data-name="The link bracelet" data-price="32" aria-label="Add The link bracelet to bag">+</button>
+              </div>
+              <div class="product-info"><div><h3>The link bracelet</h3><p>Product details pending</p></div><strong>$32</strong></div>
+            </article>
+            <article class="product-card" data-category="bracelets" data-name="The cuff bracelet">
+              <div class="product-photo accessory-photo">
+                <img src="assets/accessories/bracelet-cuff.jpg" alt="Gold statement bracelet displayed against a clean white background" loading="lazy" decoding="async" />
+                <span class="product-label">BRACELET / 02</span>
+                <button class="add-button" type="button" data-id="accessory-bracelet-cuff" data-name="The cuff bracelet" data-price="38" aria-label="Add The cuff bracelet to bag">+</button>
+              </div>
+              <div class="product-info"><div><h3>The cuff bracelet</h3><p>Product details pending</p></div><strong>$38</strong></div>
+            </article>
+          </div>
+          <p class="no-results" hidden>No accessories found. Try another search.</p>
+          <p class="accessories-footer-note">These are draft listings only. Confirm supplier photos, product specifications, and final prices before taking orders.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="wordmark footer-wordmark" href="index.html#home">FORME<span>.</span></a>
+        <p>Streetwear essentials and accessories.</p>
+        <a href="index.html#shop">Back to clothing ↑</a>
+      </div>
+      <div class="container footer-meta"><span>© 2026 FORME</span><span>STORE PREVIEW / Checkout is not connected yet.</span></div>
+    </footer>
+
+    <div class="cart-backdrop" hidden></div>
+    <aside class="cart-panel" aria-label="Shopping bag" aria-modal="true" role="dialog" hidden>
+      <div class="cart-heading"><div><p class="eyebrow">Your selection</p><h2>Your bag <span class="cart-count">0</span></h2></div><button class="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items" aria-live="polite"></div>
+      <div class="cart-empty">Your bag is empty.<br />Explore watches and bracelets to add a piece.</div>
+      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">$0</strong></div><p>Preview subtotal only. Shipping and taxes are not configured.</p><button class="checkout-button" type="button" disabled>Payments coming soon</button><small>This preview does not accept orders or card details.</small></div>
+    </aside>
+
+    <script>
+      (function () {
+        var bag = {};
+        var activeFilter = "all";
+        var searchInput = document.getElementById("product-search");
+        var productCards = Array.prototype.slice.call(document.querySelectorAll(".product-card"));
+        var cartPanel = document.querySelector(".cart-panel");
+        var cartBackdrop = document.querySelector(".cart-backdrop");
+
+        function updateProducts() {
+          var query = searchInput.value.trim().toLowerCase();
+          var visibleCount = 0;
+          productCards.forEach(function (card) {
+            var matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
+            var matchesSearch = card.dataset.name.toLowerCase().indexOf(query) !== -1;
+            card.hidden = !(matchesFilter && matchesSearch);
+            if (!card.hidden) visibleCount += 1;
+          });
+          document.querySelector(".results-count").textContent = visibleCount + (visibleCount === 1 ? " piece" : " pieces");
+          document.querySelector(".no-results").hidden = visibleCount !== 0;
+        }
+
+        function showCart() {
+          cartPanel.hidden = false;
+          cartBackdrop.hidden = false;
+          document.body.classList.add("cart-open");
+          document.querySelector(".cart-close").focus();
+        }
+
+        function hideCart() {
+          cartPanel.hidden = true;
+          cartBackdrop.hidden = true;
+          document.body.classList.remove("cart-open");
+          document.querySelector(".cart-trigger").focus();
+        }
+
+        function renderCart() {
+          var items = Object.keys(bag).map(function (id) { return bag[id]; });
+          var count = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
+          var subtotal = items.reduce(function (sum, item) { return sum + item.price * item.quantity; }, 0);
+          document.querySelectorAll(".cart-count").forEach(function (badge) { badge.textContent = count; });
+          document.querySelector(".cart-subtotal").textContent = "$" + subtotal.toFixed(2);
+          document.querySelector(".cart-empty").hidden = items.length !== 0;
+          document.querySelector(".cart-items").innerHTML = items.map(function (item) {
+            return '<div class="cart-item"><div><strong>' + item.name + '</strong><span>$' + item.price.toFixed(2) + '</span></div><div class="quantity-control"><button type="button" data-change="-1" data-id="' + item.id + '" aria-label="Remove one ' + item.name + '">−</button><span>' + item.quantity + '</span><button type="button" data-change="1" data-id="' + item.id + '" aria-label="Add one ' + item.name + '">+</button></div></div>';
+          }).join("");
+        }
+
+        document.querySelectorAll(".filter-button").forEach(function (button) {
+          button.addEventListener("click", function () {
+            activeFilter = button.dataset.filter;
+            document.querySelectorAll(".filter-button").forEach(function (filter) {
+              var selected = filter === button;
+              filter.classList.toggle("active", selected);
+              filter.setAttribute("aria-pressed", selected);
+            });
+            updateProducts();
+          });
+        });
+
+        searchInput.addEventListener("input", updateProducts);
+        document.querySelectorAll(".add-button").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var id = button.dataset.id;
+            if (!bag[id]) bag[id] = { id: id, name: button.dataset.name, price: Number(button.dataset.price), quantity: 0 };
+            bag[id].quantity += 1;
+            renderCart();
+            showCart();
+          });
+        });
+
+        document.querySelector(".cart-items").addEventListener("click", function (event) {
+          var button = event.target.closest("[data-change]");
+          if (!button) return;
+          bag[button.dataset.id].quantity += Number(button.dataset.change);
+          if (bag[button.dataset.id].quantity <= 0) delete bag[button.dataset.id];
+          renderCart();
+        });
+
+        document.querySelector(".cart-trigger").addEventListener("click", showCart);
+        document.querySelector(".cart-close").addEventListener("click", hideCart);
+        cartBackdrop.addEventListener("click", hideCart);
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !cartPanel.hidden) hideCart();
+        });
+        renderCart();
+      })();
+    </script>
+  </body>
+</html>

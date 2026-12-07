@@ -1,6 +1,15 @@
 # FORME
 
-FORME is a responsive streetwear storefront preview built with HTML, CSS, and vanilla JavaScript. It includes a sample product catalog, search and category filters, and an interactive shopping bag.
+FORME is a responsive streetwear storefront preview for women and men, with a separate accessories page for watches and bracelets. Clothing images supplied by the user and illustrative Pexels stock photos for accessories are stored locally. Built with HTML, CSS, and vanilla JavaScript, it includes sample catalogs, search and category filters, and interactive shopping bags.
+
+The accessory photos are visual references only, not verified supplier items. They are sourced from [Pexels](https://www.pexels.com/) and used under the [Pexels license](https://www.pexels.com/license/):
+
+- [Minimal white watch](https://www.pexels.com/photo/close-up-of-a-wristwatch-10997648/)
+- [Classic metal watch](https://www.pexels.com/photo/wristwatch-in-black-and-white-20197656/)
+- [Gold mesh bracelet](https://www.pexels.com/photo/bracelet-in-close-up-photography-12194303/)
+- [Gold statement bracelet](https://www.pexels.com/photo/elegant-gold-bracelet-on-minimalist-display-40397446/)
+
+Replace them with supplier-approved product photos before taking orders.
 
 ## Preview status
 
