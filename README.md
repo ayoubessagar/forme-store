@@ -1,6 +1,6 @@
 # FORME
 
-FORME is a responsive storefront preview for women and men, with streetwear, a Crocs listing, and a separate accessories page for watches and bracelets. The homepage includes an animated analog clock and an interactive lamp with selectable glow colors. Customer-supplied Crocs photos are stored locally; clothing images were supplied by the user and accessory photos are illustrative Pexels stock images. Built with HTML, CSS, and vanilla JavaScript, it includes sample catalogs, search and category filters, and interactive shopping bags.
+FORME is a responsive storefront preview for women and men, with streetwear, Crocs, a padded jacket, and an accessories page for watches and jewelry. The homepage includes an animated analog clock and an interactive lamp with selectable glow colors. Customer-supplied Crocs and jewelry photos are stored locally; clothing images were supplied by the user and some existing accessory photos are illustrative Pexels stock images. New product listings have no prices until the owner adds them. Built with HTML, CSS, and vanilla JavaScript, it includes sample catalogs, search and category filters, and interactive shopping bags.
 
 The accessory photos are visual references only, not verified supplier items. They are sourced from [Pexels](https://www.pexels.com/) and used under the [Pexels license](https://www.pexels.com/license/):
 
@@ -13,7 +13,7 @@ Replace them with supplier-approved product photos before taking orders.
 
 ## Preview status
 
-This is a demo storefront, not a live shop. Product names, images, descriptions, and prices are samples. USD sample prices were converted to MAD using an approximate 1 USD = 10.159864 MAD rate on December 9, 2026, then rounded to the nearest 10 DH; Crocs remain 150 DH. Checkout is disabled; the site does not collect payments, orders, or customer data and is not connected to suppliers or fulfillment.
+This is a demo storefront, not a live shop. Product names, images, descriptions, and prices are samples. USD sample prices were converted to MAD using an approximate 1 USD = 10.159864 MAD rate on December 9, 2026, then rounded to the nearest 10 DH; Crocs remain 150 DH. The newly added puffer jacket and accessories are listed without prices and cannot be added to the bag until priced. The branded watch's authenticity and all new product specifications need verification. Checkout is disabled; the site does not collect payments, orders, or customer data and is not connected to suppliers or fulfillment.
 
 ## Publish the preview with GitHub Pages
 

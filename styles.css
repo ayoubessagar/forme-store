@@ -287,6 +287,7 @@ button { color: inherit; }
 .product-info h3 { margin: 0; font-size: 12px; font-weight: 600; }
 .product-info p { margin: 6px 0 0; color: var(--muted); font-size: 10px; }
 .product-info strong { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.price-pending { max-width: 100px; color: var(--muted); font-size: 9px; font-weight: 600; line-height: 1.5; text-align: right; text-transform: uppercase; }
 .no-results, .empty-state { padding: 35px 0; color: var(--muted); font-size: 12px; text-align: center; }
 .currency-note { margin: 24px 0 0; color: #777671; font-size: 9px; line-height: 1.7; }
 
