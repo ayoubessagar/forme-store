@@ -290,7 +290,7 @@
         <p>Streetwear essentials for women and men.</p>
         <a href="#shop">Back to the collection ↑</a>
       </div>
-      <div class="container footer-meta"><span>© 2026 FORME</span><span>STORE PREVIEW / Checkout is not connected yet.</span></div>
+      <div class="container footer-meta"><span>© 2026 FORME</span><span>STORE PREVIEW / WhatsApp orders require manual confirmation.</span></div>
     </footer>
 
     <div class="cart-backdrop" hidden></div>
@@ -298,7 +298,18 @@
       <div class="cart-heading"><div><p class="eyebrow">Your selection</p><h2>Your bag <span class="cart-count">0</span></h2></div><button class="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
       <div class="cart-items" aria-live="polite"></div>
       <div class="cart-empty">Your bag is taking a little breather.<br />Find something you love in the collection.</div>
-      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">0 DH</strong></div><p>Preview estimate only. WhatsApp opens a message draft; tap Send and FORME will confirm availability, final price, and delivery in reply.</p><button class="checkout-button" type="button" disabled>Send order request on WhatsApp</button><small>This is not an automatic confirmation or online payment.</small></div>
+      <div class="cart-summary">
+        <div><span>Subtotal</span><strong class="cart-subtotal">0 DH</strong></div>
+        <form class="checkout-form">
+          <label>Full name<input name="customerName" type="text" autocomplete="name" placeholder="Your full name" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="06XXXXXXXX" required /></label>
+          <label>Address <span>(optional)</span><input name="address" type="text" autocomplete="street-address" placeholder="Your delivery address" /></label>
+          <label>City<input name="city" type="text" autocomplete="address-level2" placeholder="Your city" required /></label>
+          <p class="checkout-privacy">Your details will be added to a WhatsApp message to FORME. They are not sent until you tap Send in WhatsApp.</p>
+          <button class="checkout-button" type="submit" disabled>Request cash on delivery via WhatsApp</button>
+          <small>FORME will confirm availability, final price, and delivery. Payment is due in cash on delivery if confirmed.</small>
+        </form>
+      </div>
     </aside>
 
     <script>
@@ -310,6 +321,7 @@
         var cartPanel = document.querySelector(".cart-panel");
         var cartBackdrop = document.querySelector(".cart-backdrop");
         var whatsappButton = document.querySelector(".checkout-button");
+        var checkoutForm = document.querySelector(".checkout-form");
         var whatsappNumber = "212694431543";
 
         function updateProducts() {
@@ -351,16 +363,6 @@
             var price = item.price.toFixed(0) + " DH";
             return '<div class="cart-item"><div><strong>' + item.name + '</strong><span>' + price + '</span></div><div class="quantity-control"><button type="button" data-change="-1" data-id="' + item.id + '" aria-label="Remove one ' + item.name + '">−</button><span>' + item.quantity + '</span><button type="button" data-change="1" data-id="' + item.id + '" aria-label="Add one ' + item.name + '">+</button></div></div>';
           }).join("");
-          if (items.length) {
-            var message = ["Hello FORME, I’d like to request this order:", ""]
-              .concat(items.map(function (item) {
-                return "• " + item.name + " × " + item.quantity + " — " + (item.price * item.quantity).toFixed(0) + " DH";
-              }))
-              .concat(["", "Preview subtotal: " + subtotal.toFixed(0) + " DH", "Please confirm availability, final price, and delivery. This is an order request, not a confirmed order."]);
-            whatsappButton.dataset.whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message.join("\n"));
-          } else {
-            delete whatsappButton.dataset.whatsappUrl;
-          }
         }
 
         document.querySelectorAll(".filter-button").forEach(function (button) {
@@ -414,9 +416,26 @@
           renderCart();
         });
 
-        whatsappButton.addEventListener("click", function () {
-          if (whatsappButton.disabled || !whatsappButton.dataset.whatsappUrl) return;
-          window.open(whatsappButton.dataset.whatsappUrl, "_blank", "noopener,noreferrer");
+        checkoutForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var items = Object.keys(bag).map(function (id) { return bag[id]; });
+          if (!items.length) return;
+          var formData = new FormData(checkoutForm);
+          var subtotal = items.reduce(function (sum, item) { return sum + item.price * item.quantity; }, 0);
+          var message = [
+            "Hello FORME, I’d like to request this cash-on-delivery order.",
+            "",
+            "Customer: " + formData.get("customerName"),
+            "Phone: " + formData.get("phone"),
+            "City: " + formData.get("city")
+          ];
+          var address = String(formData.get("address")).trim();
+          if (address) message.push("Address: " + address);
+          message = message.concat(["", "Items:"]).concat(items.map(function (item) {
+            return "• " + item.name + " × " + item.quantity + " — " + (item.price * item.quantity).toFixed(0) + " DH";
+          })).concat(["", "Preview subtotal: " + subtotal.toFixed(0) + " DH", "Please confirm availability, final price, and delivery. This order is not confirmed until FORME replies."]);
+          var whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message.join("\n"));
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         });
 
         document.querySelector(".cart-trigger").addEventListener("click", showCart);
