@@ -439,7 +439,9 @@ button { color: inherit; }
 .cart-summary { padding-top: 20px; border-top: 1px solid var(--line); }
 .cart-summary > div { display: flex; justify-content: space-between; font-size: 12px; }
 .cart-summary p, .cart-summary small { display: block; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
-.checkout-button { width: 100%; min-height: 46px; border: 0; background: #555550; color: #c8c7c2; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.checkout-button { width: 100%; min-height: 46px; padding: 10px 14px; border: 0; background: #25d366; color: #082311; font-size: 9px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; cursor: pointer; }
+.checkout-button:hover:not(:disabled) { background: #20bd5a; }
+.checkout-button:disabled { background: #555550; color: #c8c7c2; cursor: not-allowed; }
 .cart-summary small { margin-top: 10px; }
 
 @media (max-width: 900px) {

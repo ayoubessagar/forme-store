@@ -13,7 +13,7 @@ Replace them with supplier-approved product photos before taking orders.
 
 ## Preview status
 
-This is a demo storefront, not a live shop. Product names, images, descriptions, and prices are samples. USD sample prices were converted to MAD using an approximate 1 USD = 10.159864 MAD rate on December 9, 2026, then rounded to the nearest 10 DH; Crocs remain 150 DH. The newly added puffer jacket and accessories are listed without prices and cannot be added to the bag until priced. The branded watch's authenticity and all new product specifications need verification. Checkout is disabled; the site does not collect payments, orders, or customer data and is not connected to suppliers or fulfillment.
+This is a storefront preview, not a complete online shop. Product names, images, descriptions, and existing prices are samples. USD sample prices were converted to MAD using an approximate 1 USD = 10.159864 MAD rate on December 9, 2026, then rounded to the nearest 10 DH; Crocs remain 150 DH. The newly added puffer jacket and accessories are listed without prices and cannot be added to the bag until priced. The branded watch's authenticity and all new product specifications need verification. Customers can open WhatsApp with a prefilled order-request message from the bag; they must tap Send, and the store must confirm the request manually. The site does not automatically confirm orders, collect customer data, or accept online payments, and is not connected to suppliers or fulfillment.
 
 ## Publish the preview with GitHub Pages
 

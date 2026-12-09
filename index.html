@@ -298,7 +298,7 @@
       <div class="cart-heading"><div><p class="eyebrow">Your selection</p><h2>Your bag <span class="cart-count">0</span></h2></div><button class="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
       <div class="cart-items" aria-live="polite"></div>
       <div class="cart-empty">Your bag is taking a little breather.<br />Find something you love in the collection.</div>
-      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">0 DH</strong></div><p>Preview subtotal only. Checkout is disabled, so totals are not final.</p><button class="checkout-button" type="button" disabled>Payments coming soon</button><small>This preview does not accept orders or card details.</small></div>
+      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">0 DH</strong></div><p>Preview estimate only. WhatsApp opens a message draft; tap Send and FORME will confirm availability, final price, and delivery in reply.</p><button class="checkout-button" type="button" disabled>Send order request on WhatsApp</button><small>This is not an automatic confirmation or online payment.</small></div>
     </aside>
 
     <script>
@@ -309,6 +309,8 @@
         var productCards = Array.prototype.slice.call(document.querySelectorAll(".product-card"));
         var cartPanel = document.querySelector(".cart-panel");
         var cartBackdrop = document.querySelector(".cart-backdrop");
+        var whatsappButton = document.querySelector(".checkout-button");
+        var whatsappNumber = "212694431543";
 
         function updateProducts() {
           var query = searchInput.value.trim().toLowerCase();
@@ -344,10 +346,21 @@
           document.querySelectorAll(".cart-count").forEach(function (badge) { badge.textContent = count; });
           document.querySelector(".cart-subtotal").textContent = subtotal.toFixed(0) + " DH";
           document.querySelector(".cart-empty").hidden = items.length !== 0;
+          whatsappButton.disabled = items.length === 0;
           document.querySelector(".cart-items").innerHTML = items.map(function (item) {
             var price = item.price.toFixed(0) + " DH";
             return '<div class="cart-item"><div><strong>' + item.name + '</strong><span>' + price + '</span></div><div class="quantity-control"><button type="button" data-change="-1" data-id="' + item.id + '" aria-label="Remove one ' + item.name + '">−</button><span>' + item.quantity + '</span><button type="button" data-change="1" data-id="' + item.id + '" aria-label="Add one ' + item.name + '">+</button></div></div>';
           }).join("");
+          if (items.length) {
+            var message = ["Hello FORME, I’d like to request this order:", ""]
+              .concat(items.map(function (item) {
+                return "• " + item.name + " × " + item.quantity + " — " + (item.price * item.quantity).toFixed(0) + " DH";
+              }))
+              .concat(["", "Preview subtotal: " + subtotal.toFixed(0) + " DH", "Please confirm availability, final price, and delivery. This is an order request, not a confirmed order."]);
+            whatsappButton.dataset.whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message.join("\n"));
+          } else {
+            delete whatsappButton.dataset.whatsappUrl;
+          }
         }
 
         document.querySelectorAll(".filter-button").forEach(function (button) {
@@ -399,6 +412,11 @@
           bag[button.dataset.id].quantity += Number(button.dataset.change);
           if (bag[button.dataset.id].quantity <= 0) delete bag[button.dataset.id];
           renderCart();
+        });
+
+        whatsappButton.addEventListener("click", function () {
+          if (whatsappButton.disabled || !whatsappButton.dataset.whatsappUrl) return;
+          window.open(whatsappButton.dataset.whatsappUrl, "_blank", "noopener,noreferrer");
         });
 
         document.querySelector(".cart-trigger").addEventListener("click", showCart);
