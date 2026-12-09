@@ -149,6 +149,18 @@ button { color: inherit; }
   font-weight: 600;
   letter-spacing: .15em;
 }
+.hero-clock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 21px;
+  color: #d3d2cd;
+  font-size: 8px;
+  letter-spacing: .14em;
+  line-height: 1.8;
+}
+.hero-clock-face { width: 48px; height: 48px; flex: 0 0 auto; }
+.hero-clock strong { color: #a4a39e; font-size: 7px; font-weight: 600; }
 .hero-image-wrap { position: relative; min-height: 660px; overflow: hidden; background: #232322; }
 .hero-image {
   width: 100%;
@@ -389,7 +401,10 @@ button { color: inherit; }
   .hero-copy { position: absolute; z-index: 1; right: 5%; bottom: 0; left: 5%; padding: 55px 0 58px; }
   .hero h1 { font-size: clamp(64px, 16vw, 98px); }
   .hero-description { max-width: 310px; margin: 19px 0 21px; font-size: 11px; }
-  .hero-caption { margin-top: 24px; font-size: 7px; }
+  .hero-caption { margin-top: 20px; font-size: 7px; }
+  .hero-clock { gap: 9px; margin-top: 14px; font-size: 7px; }
+  .hero-clock-face { width: 40px; height: 40px; }
+  .hero-clock strong { font-size: 6px; }
   .hero-image-wrap { min-height: 680px; min-height: 84svh; max-height: 790px; }
   .hero-image { object-position: 54% center; }
   .hero-image-wrap::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.76), transparent 75%); content: ""; }
