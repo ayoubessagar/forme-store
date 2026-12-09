@@ -290,6 +290,23 @@ button { color: inherit; }
 .no-results, .empty-state { padding: 35px 0; color: var(--muted); font-size: 12px; text-align: center; }
 .currency-note { margin: 24px 0 0; color: #777671; font-size: 9px; line-height: 1.7; }
 
+.shoes-section { padding: 92px 0; border-top: 1px solid var(--line); background: #10100f; }
+.shoes-section .section-top { margin-bottom: 38px; }
+.shoe-intro { max-width: 310px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.shoe-feature { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 8%; }
+.shoe-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shoe-gallery figure { aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: #e7e5df; }
+.shoe-gallery img { width: 100%; height: 100%; object-fit: contain; }
+.shoe-details h3 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); font-weight: 500; }
+.shoe-description { margin: 12px 0 23px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.shoe-price { margin: 0; font-size: 21px; font-weight: 600; }
+.shoe-shipping { margin: 8px 0 24px; color: #c5c3bd; font-size: 8px; font-weight: 600; letter-spacing: .14em; }
+.shoe-size-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.shoe-size { width: 100%; min-height: 44px; margin-bottom: 14px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: #151514; color: var(--ink); font-size: 11px; }
+.shoe-size:focus-visible { outline: 2px solid #c5c3bd; outline-offset: 3px; }
+.shoe-details .add-button { position: static; width: 100%; height: auto; min-height: 46px; border-radius: 0; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.shoe-details .add-button:hover { transform: translateY(-2px); background: #343432; }
+
 .feature-strip { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #111; }
 .feature-strip-inner {
   display: flex;
@@ -437,6 +454,7 @@ button { color: inherit; }
   .about-layout { gap: 6%; }
   .lamp-section { padding: 70px 0; }
   .lamp-layout { gap: 5%; }
+  .shoe-feature { grid-template-columns: 1fr .8fr; gap: 5%; }
 }
 @media (max-width: 620px) {
   .announcement { min-height: 31px; font-size: 8px; }
@@ -482,6 +500,11 @@ button { color: inherit; }
   .lamp-copy h2 { font-size: 72px; }
   .lamp-stage { min-height: 300px; }
   .lamp-pull { top: 207px; }
+  .shoes-section { padding: 65px 0; }
+  .shoes-section .section-top { margin-bottom: 24px; }
+  .shoe-feature { grid-template-columns: 1fr; gap: 24px; }
+  .shoe-gallery { gap: 8px; }
+  .shoe-details h3 { font-size: 23px; }
   .details-section { padding: 60px 0 70px; }
   .details-grid { grid-template-columns: 1fr; }
   .details-grid > div { min-height: auto; padding: 21px 0 23px; }

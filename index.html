@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#090909" />
     <meta
       name="description"
-      content="FORME is an everyday streetwear edit for women and men, featuring tees and easy layers."
+      content="FORME is an everyday edit for women and men, featuring streetwear, clogs, and easy layers."
     />
     <title>FORME — The city edit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,6 +26,7 @@
           <a href="#shop">Shop</a>
           <a href="#shop" data-nav-filter="women">Women</a>
           <a href="#shop" data-nav-filter="men">Men</a>
+          <a href="#shoes">Shoes</a>
           <a href="accessories.html">Accessories</a>
         </nav>
         <button class="cart-trigger" type="button" aria-label="Open shopping bag">
@@ -175,6 +176,42 @@
         </div>
       </section>
 
+      <section class="shoes-section" id="shoes" aria-labelledby="shoes-title">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">03 / FOOTWEAR</p>
+              <h2 id="shoes-title">The clog edit.</h2>
+            </div>
+            <p class="shoe-intro">Easy clogs with decorative charms, in sizes 36–41.</p>
+          </div>
+          <article class="shoe-feature">
+            <div class="shoe-gallery" aria-label="Clog styles and colors">
+              <figure><img src="assets/products/clogs-styles-1.png" alt="Customer-provided collage showing clogs with charms in several colors" loading="lazy" /></figure>
+              <figure><img src="assets/products/clogs-styles-2.png" alt="Customer-provided collage showing additional clog colors and styles" loading="lazy" /></figure>
+            </div>
+            <div class="shoe-details">
+              <p class="eyebrow">NEW / CLOGS</p>
+              <h3>Classic clogs with charms</h3>
+              <p class="shoe-description">Choose your size from the available range.</p>
+              <p class="shoe-price">150 DH</p>
+              <p class="shoe-shipping">FREE SHIPPING</p>
+              <label class="shoe-size-label" for="clog-size">Select a size</label>
+              <select class="shoe-size" id="clog-size" required>
+                <option value="" selected disabled>Choose size</option>
+                <option value="36">36</option>
+                <option value="37">37</option>
+                <option value="38">38</option>
+                <option value="39">39</option>
+                <option value="40">40</option>
+                <option value="41">41</option>
+              </select>
+              <button class="add-button" type="button" data-id="clogs-charms" data-name="Classic clogs with charms" data-price="150" data-currency="MAD" aria-label="Add clogs in the selected size to bag">Add to bag</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="feature-strip" aria-label="The FORME edit">
         <div class="container feature-strip-inner">
           <span>EVERYDAY STREETWEAR / FOR WOMEN / FOR MEN / THE FORME EDIT /</span>
@@ -254,7 +291,7 @@
       <div class="cart-heading"><div><p class="eyebrow">Your selection</p><h2>Your bag <span class="cart-count">0</span></h2></div><button class="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
       <div class="cart-items" aria-live="polite"></div>
       <div class="cart-empty">Your bag is taking a little breather.<br />Find something you love in the collection.</div>
-      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">$0</strong></div><p>Preview subtotal only. Shipping and taxes are not configured.</p><button class="checkout-button" type="button" disabled>Payments coming soon</button><small>This preview does not accept orders or card details.</small></div>
+      <div class="cart-summary"><div><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div><p>Preview subtotal only. Checkout is disabled, so totals are not final.</p><button class="checkout-button" type="button" disabled>Payments coming soon</button><small>This preview does not accept orders or card details.</small></div>
     </aside>
 
     <script>
@@ -296,12 +333,20 @@
         function renderCart() {
           var items = Object.keys(bag).map(function (id) { return bag[id]; });
           var count = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
-          var subtotal = items.reduce(function (sum, item) { return sum + item.price * item.quantity; }, 0);
+          var subtotals = {};
+          items.forEach(function (item) {
+            var currency = item.currency || "USD";
+            subtotals[currency] = (subtotals[currency] || 0) + item.price * item.quantity;
+          });
+          var subtotalText = Object.keys(subtotals).map(function (currency) {
+            return currency === "MAD" ? subtotals[currency].toFixed(0) + " DH" : "$" + subtotals[currency].toFixed(2);
+          }).join(" · ");
           document.querySelectorAll(".cart-count").forEach(function (badge) { badge.textContent = count; });
-          document.querySelector(".cart-subtotal").textContent = "$" + subtotal.toFixed(2);
+          document.querySelector(".cart-subtotal").textContent = subtotalText || "$0.00";
           document.querySelector(".cart-empty").hidden = items.length !== 0;
           document.querySelector(".cart-items").innerHTML = items.map(function (item) {
-            return '<div class="cart-item"><div><strong>' + item.name + '</strong><span>$' + item.price.toFixed(2) + '</span></div><div class="quantity-control"><button type="button" data-change="-1" data-id="' + item.id + '" aria-label="Remove one ' + item.name + '">−</button><span>' + item.quantity + '</span><button type="button" data-change="1" data-id="' + item.id + '" aria-label="Add one ' + item.name + '">+</button></div></div>';
+            var price = item.currency === "MAD" ? item.price.toFixed(0) + " DH" : "$" + item.price.toFixed(2);
+            return '<div class="cart-item"><div><strong>' + item.name + '</strong><span>' + price + '</span></div><div class="quantity-control"><button type="button" data-change="-1" data-id="' + item.id + '" aria-label="Remove one ' + item.name + '">−</button><span>' + item.quantity + '</span><button type="button" data-change="1" data-id="' + item.id + '" aria-label="Add one ' + item.name + '">+</button></div></div>';
           }).join("");
         }
 
@@ -332,8 +377,16 @@
         searchInput.addEventListener("input", updateProducts);
         document.querySelectorAll(".add-button").forEach(function (button) {
           button.addEventListener("click", function () {
-            var id = button.dataset.id;
-            if (!bag[id]) bag[id] = { id: id, name: button.dataset.name, price: Number(button.dataset.price), quantity: 0 };
+            var shoeFeature = button.closest(".shoe-feature");
+            var sizeSelect = shoeFeature && shoeFeature.querySelector(".shoe-size");
+            if (sizeSelect && !sizeSelect.value) {
+              sizeSelect.reportValidity();
+              return;
+            }
+            var size = sizeSelect ? sizeSelect.value : "";
+            var id = button.dataset.id + (size ? "-size-" + size : "");
+            var name = button.dataset.name + (size ? " — size " + size : "");
+            if (!bag[id]) bag[id] = { id: id, name: name, price: Number(button.dataset.price), currency: button.dataset.currency || "USD", quantity: 0 };
             bag[id].quantity += 1;
             renderCart();
             showCart();
