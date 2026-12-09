@@ -1,6 +1,6 @@
 # FORME
 
-FORME is a responsive streetwear storefront preview for women and men, with a separate accessories page for watches and bracelets. The homepage includes a lightweight animated analog clock. Clothing images supplied by the user and illustrative Pexels stock photos for accessories are stored locally. Built with HTML, CSS, and vanilla JavaScript, it includes sample catalogs, search and category filters, and interactive shopping bags.
+FORME is a responsive streetwear storefront preview for women and men, with a separate accessories page for watches and bracelets. The homepage includes an animated analog clock and an interactive lamp with selectable glow colors. Clothing images supplied by the user and illustrative Pexels stock photos for accessories are stored locally. Built with HTML, CSS, and vanilla JavaScript, it includes sample catalogs, search and category filters, and interactive shopping bags.
 
 The accessory photos are visual references only, not verified supplier items. They are sourced from [Pexels](https://www.pexels.com/) and used under the [Pexels license](https://www.pexels.com/license/):
 

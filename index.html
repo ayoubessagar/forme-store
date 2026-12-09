@@ -204,6 +204,40 @@
           <div><span>03</span><h2>Core layers</h2><p>Wear them solo or build a look around your favorites.</p></div>
         </div>
       </section>
+
+      <section class="lamp-section" data-lamp-color="amber" data-lamp-on="false" aria-labelledby="lamp-title">
+        <div class="container lamp-layout">
+          <div class="lamp-copy">
+            <p class="eyebrow">04 / AFTER HOURS</p>
+            <h2 id="lamp-title">Set the<br /><em>mood.</em></h2>
+            <p>Choose a glow, then pull the cord to light up the evening.</p>
+            <div class="lamp-colors" role="group" aria-label="Choose a lamp glow">
+              <button class="lamp-color active" type="button" data-color="amber" aria-label="Amber glow" aria-pressed="true"></button>
+              <button class="lamp-color" type="button" data-color="cyan" aria-label="Ice blue glow" aria-pressed="false"></button>
+              <button class="lamp-color" type="button" data-color="rose" aria-label="Rose glow" aria-pressed="false"></button>
+              <button class="lamp-color" type="button" data-color="mint" aria-label="Mint glow" aria-pressed="false"></button>
+              <button class="lamp-color" type="button" data-color="moonlight" aria-label="Moonlight glow" aria-pressed="false"></button>
+            </div>
+            <p class="lamp-status" aria-live="polite">LIGHT OFF</p>
+          </div>
+          <div class="lamp-stage">
+            <div class="lamp-ambient" aria-hidden="true"></div>
+            <svg class="lamp-art" viewBox="0 0 400 340" aria-hidden="true" focusable="false">
+              <path class="lamp-light-beam" d="M139 108 78 332h244l-61-224z" />
+              <path class="lamp-wire" d="M200 0v67" />
+              <path class="lamp-shade" d="M101 67c14 33 49 49 99 49s85-16 99-49z" />
+              <path class="lamp-shade-rim" d="M101 67h198" />
+              <path class="lamp-bulb" d="M184 111c0 11 4 17 10 23h12c6-6 10-12 10-23" />
+              <path class="lamp-filament" d="M193 128c2-5 4-5 7 0s5 5 7 0" />
+              <path class="lamp-cord" d="M200 134v108" />
+              <circle class="lamp-bead" cx="200" cy="248" r="7" />
+            </svg>
+            <button class="lamp-pull" type="button" aria-label="Turn lamp on" aria-pressed="false">
+              <span>Pull</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -320,6 +354,29 @@
         document.addEventListener("keydown", function (event) {
           if (event.key === "Escape" && !cartPanel.hidden) hideCart();
         });
+
+        var lampSection = document.querySelector(".lamp-section");
+        if (lampSection) {
+          var lampToggle = lampSection.querySelector(".lamp-pull");
+          var lampStatus = lampSection.querySelector(".lamp-status");
+          lampToggle.addEventListener("click", function () {
+            var isOn = lampSection.dataset.lampOn !== "true";
+            lampSection.dataset.lampOn = String(isOn);
+            lampToggle.setAttribute("aria-pressed", String(isOn));
+            lampToggle.setAttribute("aria-label", isOn ? "Turn lamp off" : "Turn lamp on");
+            lampStatus.textContent = isOn ? "LIGHT ON" : "LIGHT OFF";
+          });
+          lampSection.querySelectorAll(".lamp-color").forEach(function (button) {
+            button.addEventListener("click", function () {
+              lampSection.dataset.lampColor = button.dataset.color;
+              lampSection.querySelectorAll(".lamp-color").forEach(function (colorButton) {
+                var selected = colorButton === button;
+                colorButton.classList.toggle("active", selected);
+                colorButton.setAttribute("aria-pressed", String(selected));
+              });
+            });
+          });
+        }
 
         var clockHands = {
           hour: document.getElementById("clock-hour-hand"),
