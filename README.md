@@ -13,7 +13,7 @@ Replace them with supplier-approved product photos before taking orders.
 
 ## Preview status
 
-This is a demo storefront, not a live shop. Product names, images, descriptions, and prices are samples. Checkout is disabled; the site does not collect payments, orders, or customer data and is not connected to suppliers or fulfillment.
+This is a demo storefront, not a live shop. Product names, images, descriptions, and prices are samples. USD sample prices were converted to MAD using an approximate 1 USD = 10.159864 MAD rate on December 9, 2026, then rounded to the nearest 10 DH; the clogs remain 150 DH. Checkout is disabled; the site does not collect payments, orders, or customer data and is not connected to suppliers or fulfillment.
 
 ## Publish the preview with GitHub Pages
 
